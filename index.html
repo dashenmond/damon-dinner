@@ -5,122 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>呆蒙的推荐菜单</title>
     <style>
-        /* EDITH 战术风格 UI */
         body {
-            background-color: #0d0d0d;
+            background-color: #0d0d0d !important; /* 强制背景色 */
             color: #00f3ff;
-            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            font-family: sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
-            overflow: hidden;
         }
-
         .container {
             text-align: center;
             border: 2px solid #00f3ff;
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.15);
-            background: rgba(13, 13, 13, 0.95);
+            background: #111;
             width: 85%;
             max-width: 400px;
+            box-shadow: 0 0 20px rgba(0,243,255,0.2);
         }
-
-        h1 {
-            font-size: 26px;
-            margin-bottom: 5px;
-            text-shadow: 0 0 15px #00f3ff;
-            color: #fff;
-        }
-
-        .subtitle {
-            font-size: 10px;
-            color: #00f3ff;
-            margin-bottom: 30px;
-            letter-spacing: 3px;
-            opacity: 0.7;
-        }
-
         .slot-machine {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 35px;
-            background: #000;
-            padding: 12px;
-            border-radius: 15px;
-            border: 1px solid #333;
+            justify-content: space-around;
+            margin: 30px 0;
         }
-
-        .reel-wrapper {
-            display: flex;
-            flex-direction: column;
-            width: 31%;
-        }
-
         .reel {
-            height: 70px;
-            background-color: #1a1a1a;
+            width: 80px;
+            height: 60px;
             border: 1px solid #00f3ff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
-            font-weight: bold;
-            color: #fff;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
-            border-radius: 8px;
-            transition: all 0.1s;
-            overflow: hidden;
-            padding: 2px;
+            background: #000;
+            border-radius: 10px;
+            font-size: 14px;
         }
-
-        .reel.active {
-            color: #00f3ff;
-            text-shadow: 0 0 8px #00f3ff;
-            background-color: #052c30;
-            border-color: #fff;
-        }
-
-        .label {
-            font-size: 11px;
-            color: #666;
-            margin-bottom: 8px;
-        }
-
         button {
-            background: linear-gradient(45deg, #00f3ff, #0088ff);
-            color: #000;
-            border: none;
-            padding: 15px 0;
             width: 100%;
-            font-size: 18px;
+            padding: 15px;
+            background: #00f3ff;
+            border: none;
+            border-radius: 30px;
             font-weight: bold;
             cursor: pointer;
-            border-radius: 50px;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.3);
+            font-size: 18px;
         }
+        button:disabled { background: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>呆蒙的推荐菜单</h1>
+        <div class="slot-machine">
+            <div id="r1" class="reel">?</div>
+            <div id="r2" class="reel">?</div>
+            <div id="r3" class="reel">?</div>
+        </div>
+        <button onclick="spin()" id="btn">帮我决定！</button>
+    </div>
 
-        button:hover {
-            transform: translateY(-2px);
-            background: #fff;
-        }
+    <script>
+        const f = ["盖浇饭", "麻辣烫", "汉堡", "拉面", "火锅", "烧烤"];
+        const s = ["变态辣", "蒜香", "清淡", "酸甜", "浓郁"];
+        const m = ["点外卖", "去堂食", "便利店", "自己做"];
 
-        button:disabled {
-            background: #222;
-            color: #444;
-            cursor: wait;
-            box-shadow: none;
+        function spin() {
+            const b = document.getElementById('btn');
+            b.disabled = true;
+            let c = 0;
+            const t = setInterval(() => {
+                document.getElementById('r1').innerText = f[Math.floor(Math.random()*f.length)];
+                document.getElementById('r2').innerText = s[Math.floor(Math.random()*s.length)];
+                document.getElementById('r3').innerText = m[Math.floor(Math.random()*m.length)];
+                if(c++ > 15) {
+                    clearInterval(t);
+                    b.disabled = false;
+                }
+            }, 60);
         }
-
-        .status-bar {
-            margin-top: 25px;
-            font-size: 11px;
-            color: #444;
-            border-top: 1px solid #222;
-            padding-top: 15px;
-        }
+    </script>
+</body>
+</html>
